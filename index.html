@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KV1 Viewer</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.9.0/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/overview"><span class="brand-mark">KV1</span> Viewer</a>
+    <nav class="nav" id="nav" hidden>
+      <a href="#/overview" data-nav="overview">Overview</a>
+      <a href="#/lines" data-nav="lines">Lines</a>
+      <a href="#/stops" data-nav="stops">Stops</a>
+      <a href="#/calendar" data-nav="calendar">Calendar</a>
+      <a href="#/map" data-nav="map">Map</a>
+      <a href="#/tables" data-nav="tables">Tables</a>
+      <a href="#/issues" data-nav="issues">Checks <span class="pill" id="issue-count"></span></a>
+    </nav>
+    <div class="topbar-right" id="topbar-right" hidden>
+      <label class="date-pick" title="Operating date used for timetables and departures">
+        <span>Date</span>
+        <input type="date" id="date">
+      </label>
+      <span class="dataset" id="dataset"></span>
+      <button class="btn-ghost" id="unload" title="Load another export">Load other</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="landing" id="landing">
+      <h1>KV1 Viewer</h1>
+      <p class="lead">Browse a BISON Koppelvlak 1 timetable export: lines, journey patterns, timetables, stops, the operating calendar and the raw tables. Everything runs in your browser; files are not uploaded.</p>
+      <label class="drop" id="drop">
+        <input type="file" id="file" multiple accept=".zip,.7z,.csv,.tmi,.TMI">
+        <strong>Drop a KV1 export here</strong>
+        <span>or click to choose. Accepts a <code>.zip</code> or <code>.7z</code> export, a folder, or the loose <code>.csv</code> / <code>.TMI</code> tables.</span>
+      </label>
+      <div class="samples" id="samples" hidden>
+        <h2>Samples in <code>input/</code></h2>
+        <div class="sample-list" id="sample-list"></div>
+      </div>
+      <div class="note">
+        <h2>Supported exports</h2>
+        <ul>
+          <li><strong>Files</strong>: GVB-style <code>&lt;TABLE&gt;.csv</code> with a header row, or <code>&lt;TABLE&gt;XXXX.TMI</code> files with a <code>[Bracketed]</code> header or no header at all (columns then follow the spec order). UTF-8 or Windows-1252.</li>
+          <li><strong>Passing times</strong> variant: SCHEDVERS, PUJOPASS and OPERDAY (e.g. GVB, Arriva).</li>
+          <li><strong>Time demand groups</strong> variant: TIVE, PUJO, TIMDEMRNT, PEGRVAL and EXCOPDAY (e.g. Connexxion, AVV, De Lijn). Passing times and operating days are derived.</li>
+        </ul>
+      </div>
+      <div class="progress" id="progress" hidden>
+        <div class="spinner"></div>
+        <div id="progress-text">Loading&hellip;</div>
+      </div>
+      <div class="error" id="error" hidden></div>
+    </section>
+    <section id="view" hidden></section>
+  </main>
+
+  <div class="tooltip" id="tooltip" hidden></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.9.0/dist/maplibre-gl.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.3/leaflet-maplibre-gl.js"></script>
+  <script src="js/schema.js"></script>
+  <script src="js/parse.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
