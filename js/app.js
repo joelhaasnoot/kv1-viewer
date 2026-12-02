@@ -283,7 +283,8 @@
 
     // Samples are only reachable when served over http(s).
     if (location.protocol.startsWith('http')) {
-      Promise.all(SAMPLES.map((s) => fetch(s, { method: 'HEAD' }).then((r) => (r.ok ? s : null)).catch(() => null))).then((found) => {
+      const local = /^(localhost|127\.0\.0\.1|\[::1\]|.*\.localhost)$/.test(location.hostname);
+      Promise.all((local ? SAMPLES : []).map((s) => fetch(s, { method: 'HEAD' }).then((r) => (r.ok ? s : null)).catch(() => null))).then((found) => {
         const ok = found.filter(Boolean);
         if (!ok.length) {
           return;
