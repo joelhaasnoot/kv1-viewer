@@ -237,6 +237,15 @@
   }
 
   function initLanding() {
+    // Dutch browsers get the NeTEx note in Dutch.
+    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    if (/^nl\b/i.test(langs[0] || '')) {
+      const note = $('#netex-note');
+      if (note) {
+        note.lang = 'nl';
+        note.innerHTML = 'KV1 is opgevolgd door NeTEx. Voor nieuwe bestanden is de <a href="https://joelhaasnoot.github.io/netex-viewer/">NeTEx Viewer</a> waarschijnlijk nuttiger.';
+      }
+    }
     const drop = $('#drop');
     const file = $('#file');
     file.addEventListener('change', () => {
