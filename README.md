@@ -4,7 +4,7 @@ A browser-based viewer for BISON KV1 (TMI8 Koppelvlak 1, Dienstregeling) timetab
 
 Live: https://joelhaasnoot.github.io/kv1-viewer/
 
-KV1 has been succeeded by NeTEx. For new files the [NeTEx Viewer](https://github.com/joelhaasnoot/netex-viewer) ([live](https://joelhaasnoot.github.io/netex-viewer/)) is probably more useful.
+KV1 has been succeeded by NeTEx. For new files the [NeTEx Viewer](https://github.com/joelhaasnoot/netex-viewer) ([live](https://joelhaasnoot.github.io/netex-viewer/)) is probably more useful. For GTFS feeds there is the [GTFS Viewer](https://github.com/joelhaasnoot/gtfs-viewer) ([live](https://joelhaasnoot.github.io/gtfs-viewer/)).
 
 ## Running locally
 
